@@ -3,8 +3,6 @@
 # n8n VM Sandbox Escape &rarr; RCE
 
 <img src="https://img.shields.io/badge/n8n-1.70.0--3.6.0-red?style=for-the-badge" alt="Affected">
-<img src="https://img.shields.io/badge/Severity-High%20(CVSS%208.8)-orange?style=for-the-badge" alt="Severity">
-<img src="https://img.shields.io/badge/CWE-94-blue?style=for-the-badge" alt="CWE">
 <img src="https://img.shields.io/badge/Type-VM%20Escape-black?style=for-the-badge" alt="Type">
 
 **Escape the `node:vm` sandbox. Get full RCE on the runner host. One line.**
