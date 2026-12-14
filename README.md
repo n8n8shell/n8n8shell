@@ -138,6 +138,37 @@ python3 exploit.py --url https://target.com -e user@example.com -p pass --intera
 
 ---
 
+## Who Is Affected?
+
+The core vulnerability (host-realm objects leaking `.constructor`) exists in the **code itself** — it is never fixed at the code level. The only protection is an **external** V8 engine flag.
+
+### Directly Exploitable
+
+| Scenario | Why |
+|:---|:---|
+| Manual runner start (`node start.js`) | `start.ts` does **not** self-enforce the V8 flag |
+| Custom / bare-metal deployment without Docker | The flag only lives in `n8n-task-runners.json` (Docker config) |
+| Older versions before the flag was added | No protection existed at all |
+| Any setup missing `--disallow-code-generation-from-strings` | This is the **only** thing blocking exploitation |
+
+### Protected by External Flag Only (not by code)
+
+| Scenario | What Protects It |
+|:---|:---|
+| Docker external runner (default) | V8 flag in `n8n-task-runners.json` blocks `Function('...')` |
+| Internal mode | `task-runner-process-js.ts:39` passes the flag |
+
+> [!IMPORTANT]
+> **The runner never verifies the flag is active.** It runs the same with or without it. This means:
+> - A Node.js update that changes the flag behavior → exploitable again
+> - Removing the flag from the config → exploitable, silently, no warning
+> - Running the runner binary directly → exploitable, no error
+> - The code has **zero** self-defense — it fully trusts an external flag it never checks
+
+**TL;DR:** Any n8n instance where a user can create a Code node + the runner runs without `--disallow-code-generation-from-strings` = **instant RCE**.
+
+---
+
 ## All Entry Points
 
 > Blocking one object doesn't fix it — **any** host-realm object escapes:
