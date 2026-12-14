@@ -4,7 +4,7 @@ n8n8shell VM Sandbox Escape → Remote Code Execution
 
 Proof-of-concept exploit for a sandbox escape vulnerability in n8n's JavaScript task runner. The Code node sandbox uses node:vm with prototype hardening, but host-realm objects injected into the context expose their .constructor — the host Function — which compiles and executes code outside the sandbox, achieving full RCE on the runner host.
 
-Affected: n8n 1.70.0 – 3.6.0  
+Affected: **n8n 1.70.0 – 3.6.0  **
 
 💀 The Escape
   Sandbox (node:vm)                    Host Realm
