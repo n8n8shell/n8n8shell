@@ -20,6 +20,8 @@ Sandbox (node:vm)          Host Realm
 │                   │       │   process')       │
 │                   │       │  .execSync('id')  │
 └──────────────────┘       └──────────────────┘
+
+
 require, Buffer, setTimeout etc. are injected as host-realm objects
 .constructor on any of them returns the host Function (not the frozen sandbox copy)
 Function('return process')() runs in the host realm → returns real process
